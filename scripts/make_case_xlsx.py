@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Create or append the six-field problem summary workbook.
+"""Create or append the six-field problem summary workbook (tester view).
 
-Fields: 现象 / 影响 / 定位 / 根因 / 解决 / 复盘  (one case per row)
+Fields: 现象 / 影响 / 定位 / 疑似机制（待开发确认） / 处理与验证 / 复盘
+(one case per row)
 
 Input JSON:
 {
   "sheet": "工作中印象深刻的问题",
   "cases": [
-    {"现象": "...", "影响": "...", "定位": "...", "根因": "...", "解决": "...", "复盘": "..."}
+    {"现象": "...", "影响": "...", "定位": "...",
+     "疑似机制（待开发确认）": "...", "处理与验证": "...", "复盘": "..."}
   ]
 }
+
+Note: this is a TESTER-side summary. The "疑似机制" column is written as a
+hypothesis pending developer confirmation; it is not a code-level root cause.
 
 Usage:
     python make_case_xlsx.py --write-template cases.json     # 生成空白模板
@@ -24,16 +29,16 @@ import json
 import sys
 import unicodedata
 
-FIELDS = ['现象', '影响', '定位', '根因', '解决', '复盘']
-WIDTHS = [24, 26, 44, 33, 31, 44]
+FIELDS = ['现象', '影响', '定位', '疑似机制（待开发确认）', '处理与验证', '复盘']
+WIDTHS = [24, 26, 44, 36, 34, 44]
 TEMPLATE = {
     'sheet': '工作中印象深刻的问题',
     'cases': [{
         '现象': '• 时间/操作/预期 vs 实际（3~5 行，带 1~3 条日志原文）',
         '影响': '• 业务后果、风险等级、现场表现',
-        '定位': '• 测试怎么缩小范围：先排除什么（证据）→ 再定界到什么 → 用了什么工具/对照',
-        '根因': '• 疑似机制（待开发确认）：什么条件下、哪两个东西不一致、导致什么',
-        '解决': '• 开发修复 + 测试回归验证/补用例；还建议补什么',
+        '定位': '• 定界结论：哪一层/哪一方/证据是什么\n• 测试怎么缩小范围：先排除什么 → 再定界到什么 → 用了什么工具/对照',
+        '疑似机制（待开发确认）': '• 测试已确认：…（现象/差异/失败点）\n• 待开发确认：…（代码层面为什么）',
+        '处理与验证': '• 开发修复 + 测试回归验证/补用例；还建议补什么',
         '复盘': '• 做对什么、踩了什么坑、沉淀了什么方法/用例',
     }],
 }
