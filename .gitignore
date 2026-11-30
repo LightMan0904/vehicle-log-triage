@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本地案件数据（日志、抓包、报告不入库）
+cases/
+_skilltest/
+*.log
+
+# Office 临时文件
+~$*
+*.xlsx
+!assets/*.xlsx
